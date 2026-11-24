@@ -1,3 +1,5 @@
+@import './fixit-theme.css';
+
 /* LAYOUT PRINCIPAL DE LA VISTA TÉCNICOS */
 
 /* --- CONTENEDOR PRINCIPAL --- */
@@ -12,9 +14,9 @@
 
 /* --- SIDEBAR DE FILTROS --- */
 .filters-sidebar {
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  border-radius: 12px;
+  background-color: var(--fx-surface);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-md);
   padding: 1.5rem;
   width: 260px;
   flex-shrink: 0;
@@ -22,9 +24,9 @@
 
 .filters-sidebar h3 {
   font-size: 1.125rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid var(--fx-border);
   padding-bottom: 0.75rem;
 }
 
@@ -41,8 +43,8 @@
 
 .filter-group h4 {
   font-size: 0.875rem;
-  color: #111827;
-  font-weight: 600;
+  color: var(--fx-text);
+  font-weight: 500;
   margin-bottom: 0.25rem;
 }
 
@@ -51,7 +53,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.875rem;
-  color: #4B5563;
+  color: var(--fx-text-2);
   cursor: pointer;
 }
 
@@ -62,7 +64,7 @@
 
 .technicians-list-section h2 {
   font-size: 1.25rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 1.5rem;
 }
 
@@ -92,23 +94,23 @@
 
 .sort-wrapper label {
   font-size: 0.875rem;
-  color: #6B7280;
+  color: var(--fx-text-2);
   font-weight: 500;
 }
 
 .sort-select {
   padding: 0.5rem 1rem;
-  border: 1px solid #D1D5DB;
-  border-radius: 8px;
-  background-color: #FFFFFF;
-  font-family: 'Inter', sans-serif;
+  border: 1px solid var(--fx-border-strong);
+  border-radius: var(--fx-r-sm);
+  background-color: var(--fx-surface);
+  font-family: var(--fx-font);
   font-size: 0.875rem;
-  color: #111827;
+  color: var(--fx-text);
   cursor: pointer;
   outline: none;
   transition: border-color 0.2s;
 }
 
 .sort-select:focus {
-  border-color: #2563EB;
+  border-color: var(--fx-primary);
 }

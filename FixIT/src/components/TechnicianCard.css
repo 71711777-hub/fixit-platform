@@ -3,8 +3,8 @@
 /* --- CONTENEDOR DE LA TARJETA --- */
 .technician-card {
   display: flex;
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  background-color: var(--fx-white);
+  border: 1px solid var(--fx-border);
   border-radius: 12px;
   padding: 1.5rem;
   gap: 1.5rem;
@@ -13,7 +13,7 @@
 }
 
 .technician-card:hover {
-  border-color: #D1D5DB;
+  border-color: var(--fx-border);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 /* Mantener las fotografías dentro del avatar */
@@ -34,13 +34,13 @@
 .tech-avatar-placeholder {
   width: 80px;
   height: 80px;
-  background-color: #F3F4F6;
-  border: 1px dashed #D1D5DB;
+  background-color: var(--fx-bg);
+  border: 1px dashed var(--fx-border);
   border-radius: 8px;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #9CA3AF;
+  color: var(--fx-muted);
   font-size: 0.875rem;
   flex-shrink: 0;
 }
@@ -61,7 +61,7 @@
 
 .tech-header-row h3 {
   font-size: 1.125rem;
-  color: #111827;
+  color: var(--fx-text);
   margin: 0;
 }
 
@@ -80,12 +80,12 @@
 }
 
 .tag-today {
-  background-color: #EFF6FF; 
-  color: #2563EB;
+  background-color: var(--fx-primary-soft); 
+  color: var(--fx-primary);
 }
 
 .tag-tomorrow {
-  background-color: #F3F4F6;
+  background-color: var(--fx-bg);
   color: #4B5563;
 }
 
@@ -95,7 +95,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.875rem;
-  color: #6B7280;
+  color: var(--fx-muted);
 }
 
 .star-icon {
@@ -103,11 +103,11 @@
 }
 
 .tech-stats strong {
-  color: #111827;
+  color: var(--fx-text);
 }
 
 .tech-dot {
-  color: #D1D5DB;
+  color: var(--fx-border);
   margin: 0 0.25rem;
 }
 
@@ -124,7 +124,7 @@
 
 .tech-price {
   margin: 10px 0 6px;
-  color: #011425;
+  color: var(--fx-text);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -132,5 +132,15 @@
 .tech-location {
   margin-top: 6px;
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--fx-muted);
 }
+
+
+/* FixIT — identidad visual */
+
+.technician-card { border-radius:var(--fx-radius); box-shadow:var(--fx-shadow); }
+.technician-card:hover { border-color:var(--fx-primary-border); }
+.technician-card .tech-info { min-width:0; overflow-wrap:anywhere; }
+.technician-card .tech-header-row,.technician-card .tech-stats { flex-wrap:wrap; }
+@media(max-width:600px){ .technician-card { flex-wrap:wrap; gap:14px; padding:18px; align-items:flex-start; } .technician-card .tech-action { width:100%; } .technician-card .tech-action .btn-primary { display:block; width:100%; text-align:center; } }
+

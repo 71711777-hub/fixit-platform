@@ -1,3 +1,5 @@
+@import './fixit-theme.css';
+
 /* VISTA: PERFIL DETALLADO DEL TÉCNICO */
 
 .profile-container {
@@ -7,12 +9,12 @@
 }
 
 .profile-card {
-  background-color: #FFFFFF;
+  background-color: var(--fx-surface);
   width: 100%;
   max-width: 750px;
   padding: 2.5rem;
-  border-radius: 12px;
-  border: 1px solid #E5E7EB;
+  border-radius: var(--fx-r-md);
+  border: 1px solid var(--fx-border);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
@@ -20,7 +22,7 @@
 .btn-back {
   background: none;
   border: none;
-  color: #6B7280;
+  color: var(--fx-text-2);
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -29,7 +31,7 @@
 }
 
 .btn-back:hover {
-  color: #111827;
+  color: var(--fx-text);
 }
 .profile-avatar-large {
   overflow: hidden;
@@ -54,13 +56,13 @@
 .profile-avatar-large {
   width: 120px;
   height: 120px;
-  background-color: #F3F4F6;
-  border: 2px dashed #D1D5DB;
+  background-color: var(--fx-bg-soft);
+  border: 2px dashed var(--fx-border-strong);
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  color: #9CA3AF;
+  color: var(--fx-text-3);
   font-size: 1rem;
   flex-shrink: 0;
 }
@@ -78,19 +80,19 @@
 
 .profile-title-row h2 {
   font-size: 1.75rem;
-  color: #111827;
+  color: var(--fx-text);
   margin: 0;
 }
 
 .profile-specialty {
   font-size: 1.1rem;
-  color: #374151;
+  color: var(--fx-text);
   margin-bottom: 0.5rem;
 }
 
 .profile-location {
   font-size: 0.9rem;
-  color: #6B7280;
+  color: var(--fx-text-2);
   font-weight: 500;
 }
 
@@ -103,9 +105,9 @@
 }
 
 .stat-box {
-  background-color: #F9FAFB;
-  border: 1px solid #E5E7EB;
-  border-radius: 8px;
+  background-color: var(--fx-bg-soft);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-sm);
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -115,20 +117,20 @@
 
 .stat-value {
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #111827;
+  font-weight: 600;
+  color: var(--fx-text);
 }
 
 .stat-label {
   font-size: 0.85rem;
-  color: #6B7280;
+  color: var(--fx-text-2);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .profile-divider {
   border: none;
-  border-top: 1px solid #E5E7EB;
+  border-top: 1px solid var(--fx-border);
   margin-bottom: 2rem;
 }
 
@@ -142,13 +144,13 @@
 
 .content-section h3 {
   font-size: 1.15rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 1rem;
 }
 
 .content-section p {
   font-size: 0.95rem;
-  color: #4B5563;
+  color: var(--fx-text-2);
   line-height: 1.6;
 }
 
@@ -162,11 +164,11 @@
 
 .certifications-list li {
   font-size: 0.95rem;
-  color: #374151;
-  background-color: #F9FAFB;
+  color: var(--fx-text);
+  background-color: var(--fx-bg-soft);
   padding: 0.75rem 1rem;
-  border-radius: 6px;
-  border: 1px solid #F3F4F6;
+  border-radius: var(--fx-r-sm);
+  border: 1px solid var(--fx-border);
 }
 
 /* --- FOOTER (TARIFA Y BOTÓN) --- */
@@ -174,10 +176,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #F9FAFB;
+  background-color: var(--fx-bg-soft);
   padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid #E5E7EB;
+  border-radius: var(--fx-r-md);
+  border: 1px solid var(--fx-border);
 }
 
 .price-info {
@@ -187,15 +189,15 @@
 
 .price-label {
   font-size: 0.85rem;
-  color: #6B7280;
-  font-weight: 600;
+  color: var(--fx-text-2);
+  font-weight: 500;
   text-transform: uppercase;
 }
 
 .price-value {
   font-size: 1.5rem;
-  font-weight: 700;
-  color: #2563EB;
+  font-weight: 600;
+  color: var(--fx-primary);
 }
 
 .profile-footer .btn-primary {

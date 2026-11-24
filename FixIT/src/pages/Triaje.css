@@ -1,3 +1,5 @@
+@import './fixit-theme.css';
+
 
 .triaje-container {
   display: flex;
@@ -6,12 +8,12 @@
 }
 
 .triaje-card {
-  background-color: #FFFFFF;
+  background-color: var(--fx-surface);
   width: 100%;
   max-width: 650px;
   padding: 2.5rem;
-  border-radius: 12px;
-  border: 1px solid #E5E7EB;
+  border-radius: var(--fx-r-md);
+  border: 1px solid var(--fx-border);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
@@ -28,34 +30,34 @@
 
 .progreso-texto {
   font-size: 0.875rem;
-  font-weight: 600;
-  color: #4B5563;
+  font-weight: 500;
+  color: var(--fx-text-2);
 }
 
 .progreso-contador {
   font-size: 0.875rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 500;
+  color: var(--fx-text);
 }
 
 .progreso-barra-fondo {
   width: 100%;
   height: 8px;
-  background-color: #E5E7EB;
-  border-radius: 4px;
+  background-color: var(--fx-bg-muted);
+  border-radius: var(--fx-r-sm);
   overflow: hidden;
 }
 
 .progreso-barra-relleno {
   height: 100%;
-  background-color: #2563EB;
-  border-radius: 4px;
+  background-color: var(--fx-primary);
+  border-radius: var(--fx-r-sm);
   transition: width 0.4s ease-in-out;
 }
 
 .pregunta-contenido h2 {
   font-size: 1.25rem;
-  color: #111827;
+  color: var(--fx-text);
   text-align: center;
   margin-bottom: 2rem;
 }
@@ -71,26 +73,26 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  border: 1px solid #D1D5DB;
-  border-radius: 8px;
+  border: 1px solid var(--fx-border-strong);
+  border-radius: var(--fx-r-sm);
   cursor: pointer;
   transition: all 0.2s ease;
-  background-color: #FFFFFF;
+  background-color: var(--fx-surface);
 }
 
 .opcion-card:hover {
-  border-color: #9CA3AF;
-  background-color: #F9FAFB;
+  border-color: var(--fx-border-strong);
+  background-color: var(--fx-bg-soft);
 }
 
 .opcion-card.seleccionada {
-  border-color: #2563EB;
-  background-color: #EFF6FF;
+  border-color: var(--fx-primary);
+  background-color: var(--fx-bg-soft);
 }
 
 .opcion-card span {
   font-size: 0.95rem;
-  color: #374151;
+  color: var(--fx-text);
   font-weight: 500;
 }
 
@@ -98,7 +100,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2px solid #D1D5DB;
+  border: 2px solid var(--fx-border-strong);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -107,13 +109,13 @@
 }
 
 .radio-circle.active {
-  border-color: #2563EB;
+  border-color: var(--fx-primary);
 }
 
 .radio-inner {
   width: 10px;
   height: 10px;
-  background-color: #2563EB;
+  background-color: var(--fx-primary);
   border-radius: 50%;
 }
 
@@ -127,19 +129,19 @@
 .btn-texto {
   background: none;
   border: none;
-  color: #4B5563;
+  color: var(--fx-text-2);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   padding: 0.5rem;
   transition: color 0.2s;
 }
 
 .btn-texto:hover {
-  color: #111827;
+  color: var(--fx-text);
 }
 
 .btn-primary:disabled {
-  background-color: #9CA3AF;
+  background-color: var(--fx-text-3);
   cursor: not-allowed;
 }

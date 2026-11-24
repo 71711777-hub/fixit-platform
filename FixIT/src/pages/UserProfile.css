@@ -1,3 +1,6 @@
+@import './fixit-theme.css';
+
+
 /* VISTA: PANEL DE USUARIO (MI CUENTA) */
 
 /* --- LAYOUT DEL DASHBOARD --- */
@@ -5,14 +8,17 @@
   display: flex;
   gap: 2rem;
   max-width: 1100px;
+  width: 100%;
   margin: 0 auto;
   padding: 3rem 1.5rem;
   align-items: flex-start;
+  box-sizing: border-box;
 }
 
 /* BARRA LATERAL (SIDEBAR) */
 .dashboard-sidebar {
   width: 280px;
+  min-width: 280px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
@@ -24,33 +30,35 @@
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  border-radius: 12px;
+  background-color: var(--fx-surface);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-md);
+  box-sizing: border-box;
 }
 
 .sidebar-avatar {
   width: 48px;
   height: 48px;
-  background-color: #2563EB;
-  color: #FFFFFF;
+  background-color: var(--fx-primary);
+  color: var(--fx-surface);
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .sidebar-names h3 {
   font-size: 1rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 0.15rem;
 }
 
 .sidebar-names span {
   font-size: 0.75rem;
-  color: #6B7280;
+  color: var(--fx-text-2);
 }
 
 .sidebar-nav {
@@ -65,65 +73,99 @@
   text-align: left;
   padding: 0.875rem 1rem;
   font-size: 0.95rem;
-  color: #4B5563;
-  border-radius: 8px;
+  color: var(--fx-text-2);
+  border-radius: var(--fx-r-sm);
   cursor: pointer;
   transition: all 0.2s;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fx-font);
   font-weight: 500;
 }
 
 .sidebar-link:hover {
-  background-color: #E5E7EB;
-  color: #111827;
+  background-color: var(--fx-bg-muted);
+  color: var(--fx-text);
 }
 
 .sidebar-link.active {
-  background-color: #EFF6FF;
-  color: #2563EB;
-  font-weight: 600;
+  background-color: var(--fx-bg-soft);
+  color: var(--fx-primary);
+  font-weight: 500;
 }
 
-/* ÁREA PRINCIPAL Y FORMULARIO */
+/* ÁREA PRINCIPAL */
 .dashboard-main {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
 }
 
+/* TARJETA BLANCA */
 .dashboard-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  border-radius: 12px;
+  background-color: var(--fx-surface);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-md);
   padding: 2.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+
+  width: 100%;
+  height: 800px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
+/* CONTENIDO CENTRADO */
+.dashboard-card > * {
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
 .dashboard-header {
   margin-bottom: 2rem;
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid var(--fx-border);
   padding-bottom: 1.5rem;
 }
 
 .dashboard-header h2 {
   font-size: 1.5rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 0.5rem;
 }
 
-.error-message {
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  border: 1px solid #f0b8b8;
-  border-radius: 8px;
-  background: #fff1f1;
-  color: #a32020;
-  font-size: 14px;
-}
-
 .dashboard-header p {
-  color: #6B7280;
+  color: var(--fx-text-2);
   font-size: 0.95rem;
 }
 
+/* MENSAJES DE ERROR Y ÉXITO */
+.error-message {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--fx-border-strong);
+  border-radius: var(--fx-r-sm);
+  background: var(--fx-bg-soft);
+  color: var(--fx-danger);
+  font-size: 14px;
+}
+
+.success-message {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--fx-border-strong);
+  border-radius: var(--fx-r-sm);
+  background: var(--fx-bg-soft);
+  color: var(--fx-success);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* FORMULARIO */
 .profile-form {
   display: flex;
   flex-direction: column;
@@ -134,53 +176,60 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .form-group label {
   font-size: 0.875rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 500;
+  color: var(--fx-text);
 }
 
-.form-group input, 
+.form-group input,
 .form-group select {
+  width: 100%;
+  box-sizing: border-box;
   padding: 0.75rem 1rem;
-  border: 1px solid #D1D5DB;
-  border-radius: 8px;
+  border: 1px solid var(--fx-border-strong);
+  border-radius: var(--fx-r-sm);
   font-size: 0.95rem;
-  color: #111827;
-  background-color: #FFFFFF;
+  color: var(--fx-text);
+  background-color: var(--fx-surface);
   transition: border-color 0.2s;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fx-font);
 }
 
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #2563EB; 
+  border-color: var(--fx-primary);
 }
 
 .input-disabled {
-  background-color: #F9FAFB !important;
-  color: #9CA3AF !important;
+  background-color: var(--fx-bg-soft) !important;
+  color: var(--fx-text-3) !important;
   cursor: not-allowed;
 }
 
 .form-hint {
   font-size: 0.75rem;
-  color: #6B7280;
+  color: var(--fx-text-2);
   margin-top: 0.25rem;
 }
 
+/* FILAS DE CAMPOS */
 .form-row {
   display: flex;
   gap: 1rem;
+  width: 100%;
 }
 
 .form-row .form-group {
   flex: 1;
+  min-width: 0;
 }
 
+/* BOTONES */
 .form-actions-right {
   display: flex;
   justify-content: flex-end;
@@ -188,18 +237,50 @@
 }
 
 .btn-primary:disabled {
-  background-color: #93C5FD;
+  background-color: var(--fx-primary);
   cursor: not-allowed;
+}
+
+/* ANIMACIÓN SUAVE AL CAMBIAR DE PESTAÑA */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
   .dashboard-container {
     flex-direction: column;
+    padding: 1.5rem 1rem;
   }
+
   .dashboard-sidebar {
     width: 100%;
+    min-width: 0;
   }
+
+  .dashboard-main {
+    width: 100%;
+  }
+
+  .dashboard-card {
+    height: auto;
+    min-height: 520px;
+    padding: 1.5rem;
+    overflow-y: visible;
+  }
+
   .form-row {
     flex-direction: column;
   }

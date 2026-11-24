@@ -485,6 +485,7 @@ CREATE TABLE `opciones_triaje` (
 --
 
 INSERT INTO `opciones_triaje` (`id`, `pregunta_id`, `texto`, `siguiente_pregunta_id`, `categoria_id`, `peso`) VALUES
+-- Opciones GENERAL (históricas)
 ('9cf84b82-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000001', 'Problema de encendido o energía', 'a1000000-0000-4000-8000-000000000002', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
 ('9cf8817e-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000001', 'Lentitud extrema o congelamientos', 'a1000000-0000-4000-8000-000000000002', '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
 ('9cf88529-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000001', 'Problemas de conexión a Internet (Redes)', 'a1000000-0000-4000-8000-000000000002', '0bbf3293-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
@@ -497,7 +498,55 @@ INSERT INTO `opciones_triaje` (`id`, `pregunta_id`, `texto`, `siguiente_pregunta
 ('9d0a7f97-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000003', 'Ocurre apenas enciendo el equipo', 'a1000000-0000-4000-8000-000000000004', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
 ('9d0e2ceb-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000004', 'Sí, una caída o golpe', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
 ('9d0e2ff9-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000004', 'Sí, derrame de líquidos', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
-('9d0e314c-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000004', 'No, ningún daño físico reciente', NULL, '0bbf336c-c4e8-11f1-83d1-b4a9fc7b2b7d', 3);
+('9d0e314c-c4ec-11f1-83d1-b4a9fc7b2b7d', 'a1000000-0000-4000-8000-000000000004', 'No, ningún daño físico reciente', NULL, '0bbf336c-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+
+-- Opciones LAPTOP
+('b1000000-0000-4000-8000-000000000101', 'a1000000-0000-4000-8000-000000000101', 'No enciende o no carga la batería', 'a1000000-0000-4000-8000-000000000102', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000102', 'a1000000-0000-4000-8000-000000000101', 'Pantalla rota, parpadeo, sin imagen o bisagras duras', 'a1000000-0000-4000-8000-000000000102', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+('b1000000-0000-4000-8000-000000000103', 'a1000000-0000-4000-8000-000000000101', 'Lentitud, pantallas azules o fallas del sistema', 'a1000000-0000-4000-8000-000000000102', '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000104', 'a1000000-0000-4000-8000-000000000101', 'No detecta Wi-Fi o se desconecta constantemente', 'a1000000-0000-4000-8000-000000000102', '0bbf3293-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000105', 'a1000000-0000-4000-8000-000000000102', 'No carga ni enciende el indicador LED', 'a1000000-0000-4000-8000-000000000103', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000106', 'a1000000-0000-4000-8000-000000000102', 'Solo funciona enchufada o la batería dura muy poco', 'a1000000-0000-4000-8000-000000000103', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000107', 'a1000000-0000-4000-8000-000000000102', 'Carga con normalidad pero falla al usarla', 'a1000000-0000-4000-8000-000000000103', '0bbf336c-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000108', 'a1000000-0000-4000-8000-000000000103', 'Caída, golpe o derrame de líquido', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+('b1000000-0000-4000-8000-000000000109', 'a1000000-0000-4000-8000-000000000103', 'Actualización de Windows/drivers o instalación reciente', NULL, '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000110', 'a1000000-0000-4000-8000-000000000103', 'Ningún evento previo identificado', NULL, '0bbf336c-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+
+-- Opciones PC_ESCRITORIO
+('b1000000-0000-4000-8000-000000000201', 'a1000000-0000-4000-8000-000000000201', 'El CPU no enciende o no envía señal de video', 'a1000000-0000-4000-8000-000000000202', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000202', 'a1000000-0000-4000-8000-000000000201', 'Lentitud, congelamientos o pantallas azules', 'a1000000-0000-4000-8000-000000000202', '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000203', 'a1000000-0000-4000-8000-000000000201', 'Sin acceso a Internet por cable LAN o Wi-Fi', 'a1000000-0000-4000-8000-000000000202', '0bbf3293-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000204', 'a1000000-0000-4000-8000-000000000201', 'Ventiladores ruidosos o exceso de temperatura', 'a1000000-0000-4000-8000-000000000202', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000205', 'a1000000-0000-4000-8000-000000000202', 'No hay luces ni giro de ventiladores', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+('b1000000-0000-4000-8000-000000000206', 'a1000000-0000-4000-8000-000000000202', 'Encienden luces/ventiladores pero el monitor no da imagen', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000207', 'a1000000-0000-4000-8000-000000000202', 'Arranca el sistema operativo pero falla al usarlo', NULL, '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+
+-- Opciones SMARTPHONE
+('b1000000-0000-4000-8000-000000000301', 'a1000000-0000-4000-8000-000000000301', 'Pantalla rota, fallo táctil o sin imagen', 'a1000000-0000-4000-8000-000000000302', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+('b1000000-0000-4000-8000-000000000302', 'a1000000-0000-4000-8000-000000000301', 'No carga, puerto falso o batería se descarga rápido', 'a1000000-0000-4000-8000-000000000302', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000303', 'a1000000-0000-4000-8000-000000000301', 'Reinicios, lentitud o cierre de aplicaciones', 'a1000000-0000-4000-8000-000000000302', '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000304', 'a1000000-0000-4000-8000-000000000301', 'Sin señal móvil, datos, Wi-Fi o Bluetooth', 'a1000000-0000-4000-8000-000000000302', '0bbf3293-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000305', 'a1000000-0000-4000-8000-000000000302', 'No responde al cargador o hay que mover el cable', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000306', 'a1000000-0000-4000-8000-000000000302', 'Carga pero baja muy rápido o se calienta', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000307', 'a1000000-0000-4000-8000-000000000302', 'Carga con normalidad sin relación con la batería', NULL, '0bbf336c-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+
+-- Opciones TABLET
+('b1000000-0000-4000-8000-000000000401', 'a1000000-0000-4000-8000-000000000401', 'Pantalla rota o zona táctil que no responde', 'a1000000-0000-4000-8000-000000000402', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+('b1000000-0000-4000-8000-000000000402', 'a1000000-0000-4000-8000-000000000401', 'No carga, no enciende o batería dura poco', 'a1000000-0000-4000-8000-000000000402', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000403', 'a1000000-0000-4000-8000-000000000401', 'Lentitud o apps que se cierran/cuelgan', 'a1000000-0000-4000-8000-000000000402', '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000404', 'a1000000-0000-4000-8000-000000000401', 'Problemas de Wi-Fi o conexión inalámbrica', 'a1000000-0000-4000-8000-000000000402', '0bbf3293-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000405', 'a1000000-0000-4000-8000-000000000402', 'Golpe, caída o contacto con humedad', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+('b1000000-0000-4000-8000-000000000406', 'a1000000-0000-4000-8000-000000000402', 'Actualización del sistema o app instalada recientemente', NULL, '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000407', 'a1000000-0000-4000-8000-000000000402', 'Sin evento previo conocido', NULL, '0bbf336c-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+
+-- Opciones OTRO
+('b1000000-0000-4000-8000-000000000501', 'a1000000-0000-4000-8000-000000000501', 'No enciende, se apaga o tiene falla eléctrica', 'a1000000-0000-4000-8000-000000000502', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000502', 'a1000000-0000-4000-8000-000000000501', 'Error de funcionamiento, software o configuración', 'a1000000-0000-4000-8000-000000000502', '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000503', 'a1000000-0000-4000-8000-000000000501', 'Falla de conexión de red, Wi-Fi o Bluetooth', 'a1000000-0000-4000-8000-000000000502', '0bbf3293-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000504', 'a1000000-0000-4000-8000-000000000501', 'Ruido anormal, olor o daño físico visible', 'a1000000-0000-4000-8000-000000000502', '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 3),
+('b1000000-0000-4000-8000-000000000505', 'a1000000-0000-4000-8000-000000000502', 'Tras un golpe, caída o variación de voltaje', NULL, '0bbeff90-c4e8-11f1-83d1-b4a9fc7b2b7d', 2),
+('b1000000-0000-4000-8000-000000000506', 'a1000000-0000-4000-8000-000000000502', 'Tras actualizar o cambiar algún ajuste', NULL, '0bbf3062-c4e8-11f1-83d1-b4a9fc7b2b7d', 1),
+('b1000000-0000-4000-8000-000000000507', 'a1000000-0000-4000-8000-000000000502', 'Apareció sin causa clara', NULL, '0bbf336c-c4e8-11f1-83d1-b4a9fc7b2b7d', 1);
 
 -- --------------------------------------------------------
 
@@ -567,6 +616,7 @@ INSERT INTO `perfiles_tecnico` (`usuario_id`, `biografia`, `anios_experiencia`, 
 
 CREATE TABLE `preguntas_triaje` (
   `id` char(36) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tipo_equipo_codigo` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'GENERAL',
   `texto` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `nro_orden` smallint(6) NOT NULL,
   `activa` tinyint(1) NOT NULL
@@ -576,11 +626,33 @@ CREATE TABLE `preguntas_triaje` (
 -- Volcado de datos para la tabla `preguntas_triaje`
 --
 
-INSERT INTO `preguntas_triaje` (`id`, `texto`, `nro_orden`, `activa`) VALUES
-('a1000000-0000-4000-8000-000000000001', '¿Qué tipo de problema estás experimentando principalmente?', 1, 1),
-('a1000000-0000-4000-8000-000000000002', '¿Tu equipo enciende correctamente?', 2, 1),
-('a1000000-0000-4000-8000-000000000003', '¿Has notado si el problema ocurre al ejecutar algún programa específico?', 3, 1),
-('a1000000-0000-4000-8000-000000000004', '¿El equipo ha sufrido algún daño físico reciente?', 4, 1);
+INSERT INTO `preguntas_triaje` (`id`, `tipo_equipo_codigo`, `texto`, `nro_orden`, `activa`) VALUES
+-- Preguntas GENERAL (históricas)
+('a1000000-0000-4000-8000-000000000001', 'GENERAL', '¿Qué tipo de problema estás experimentando principalmente?', 1, 1),
+('a1000000-0000-4000-8000-000000000002', 'GENERAL', '¿Tu equipo enciende correctamente?', 2, 1),
+('a1000000-0000-4000-8000-000000000003', 'GENERAL', '¿Has notado si el problema ocurre al ejecutar algún programa específico?', 3, 1),
+('a1000000-0000-4000-8000-000000000004', 'GENERAL', '¿El equipo ha sufrido algún daño físico reciente?', 4, 1),
+
+-- Preguntas LAPTOP
+('a1000000-0000-4000-8000-000000000101', 'LAPTOP', '¿Qué falla principal presenta tu laptop?', 1, 1),
+('a1000000-0000-4000-8000-000000000102', 'LAPTOP', '¿Cómo responde tu laptop al conectar el cargador?', 2, 1),
+('a1000000-0000-4000-8000-000000000103', 'LAPTOP', '¿Ocurrió algún evento antes de que empezara la falla?', 3, 1),
+
+-- Preguntas PC_ESCRITORIO
+('a1000000-0000-4000-8000-000000000201', 'PC_ESCRITORIO', '¿Cuál es el problema principal de tu PC de escritorio?', 1, 1),
+('a1000000-0000-4000-8000-000000000202', 'PC_ESCRITORIO', '¿Qué sucede al presionar el botón de encendido del CPU?', 2, 1),
+
+-- Preguntas SMARTPHONE
+('a1000000-0000-4000-8000-000000000301', 'SMARTPHONE', '¿Qué le sucede principalmente a tu smartphone?', 1, 1),
+('a1000000-0000-4000-8000-000000000302', 'SMARTPHONE', '¿Cómo responde al conectarlo al cargador?', 2, 1),
+
+-- Preguntas TABLET
+('a1000000-0000-4000-8000-000000000401', 'TABLET', '¿Cuál es el problema principal de tu tablet?', 1, 1),
+('a1000000-0000-4000-8000-000000000402', 'TABLET', '¿El equipo tuvo golpes, humedad o cambios recientes?', 2, 1),
+
+-- Preguntas OTRO
+('a1000000-0000-4000-8000-000000000501', 'OTRO', '¿Qué ocurre principalmente con el equipo?', 1, 1),
+('a1000000-0000-4000-8000-000000000502', 'OTRO', '¿Cuándo notaste por primera vez el problema?', 2, 1);
 
 -- --------------------------------------------------------
 
@@ -1106,7 +1178,8 @@ ALTER TABLE `perfiles_tecnico`
 -- Indices de la tabla `preguntas_triaje`
 --
 ALTER TABLE `preguntas_triaje`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_preguntas_triaje_tipo_equipo_codigo` (`tipo_equipo_codigo`);
 
 --
 -- Indices de la tabla `reembolsos`

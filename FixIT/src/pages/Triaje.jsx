@@ -6,37 +6,43 @@ import {
 } from '../services/api'
 import './Triaje.css'
 
-
 function Triaje() {
   const navigate = useNavigate()
 
+  const [incidenciaId] = useState(
+    () => sessionStorage.getItem('fixit_incidencia_id') || ''
+  )
   const [preguntas, setPreguntas] = useState([])
   const [preguntaActual, setPreguntaActual] = useState(0)
   const [respuestas, setRespuestas] = useState({})
-  const [cargando, setCargando] = useState(true)
+  const [cargando, setCargando] = useState(() =>
+    Boolean(sessionStorage.getItem('fixit_incidencia_id'))
+  )
   const [enviando, setEnviando] = useState(false)
   const [errorEnvio, setErrorEnvio] = useState('')
   const [error, setError] = useState('')
 
   useEffect(() => {
+    if (!incidenciaId) return
+
     let activo = true
 
     async function cargarPreguntas() {
       try {
-        setCargando(true)
-        setError('')
-
-        const datos = await obtenerPreguntasTriaje()
+        const datos = await obtenerPreguntasTriaje(incidenciaId)
 
         if (!activo) return
 
-        setPreguntas(datos)
+        setPreguntas(Array.isArray(datos) ? datos : [])
+        setError('')
       } catch (err) {
         if (activo) {
           setError(err.message || 'No se pudieron cargar las preguntas.')
         }
       } finally {
-        if (activo) setCargando(false)
+        if (activo) {
+          setCargando(false)
+        }
       }
     }
 
@@ -45,7 +51,7 @@ function Triaje() {
     return () => {
       activo = false
     }
-  }, [])
+  }, [incidenciaId])
 
   const porcentajeProgreso = preguntas.length
     ? ((preguntaActual + 1) / preguntas.length) * 100
@@ -59,23 +65,23 @@ function Triaje() {
   }
 
   const handleSiguiente = async () => {
-  if (respuestas[preguntaActual] === undefined || enviando) return
+    if (respuestas[preguntaActual] === undefined || enviando) return
 
-  if (preguntaActual < preguntas.length - 1) {
-    setPreguntaActual((prev) => prev + 1)
-    return
-  }
+    if (preguntaActual < preguntas.length - 1) {
+      setPreguntaActual((prev) => prev + 1)
+      return
+    }
 
-  const incidenciaId = sessionStorage.getItem('fixit_incidencia_id')
+    const idActual = incidenciaId || sessionStorage.getItem('fixit_incidencia_id')
 
-  if (!incidenciaId) {
-    setErrorEnvio(
-      'No encontramos la incidencia asociada. Registra una incidencia antes de continuar.'
-    )
-    return
-  }
+    if (!idActual) {
+      setErrorEnvio(
+        'No encontramos la incidencia asociada. Registra una incidencia antes de continuar.'
+      )
+      return
+    }
 
-  const respuestasPayload = preguntas.map((pregunta, indice) => ({
+    const respuestasPayload = preguntas.map((pregunta, indice) => ({
       pregunta_id: pregunta.id,
       opcion_id: respuestas[indice]
     }))
@@ -85,7 +91,7 @@ function Triaje() {
       setErrorEnvio('')
 
       const resultado = await guardarRespuestasTriaje(
-        incidenciaId,
+        idActual,
         respuestasPayload
       )
 
@@ -123,12 +129,32 @@ function Triaje() {
     )
   }
 
+  if (!incidenciaId) {
+    return (
+      <div className="triaje-container">
+        <div className="triaje-card">
+          <p role="alert">
+            No encontramos una incidencia activa para iniciar el triaje.
+          </p>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => navigate('/registrar-incidencia')}
+          >
+            Registrar incidencia
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   if (error) {
     return (
       <div className="triaje-container">
         <div className="triaje-card">
           <p role="alert">{error}</p>
           <button
+            type="button"
             className="btn-primary"
             onClick={() => window.location.reload()}
           >
@@ -143,8 +169,9 @@ function Triaje() {
     return (
       <div className="triaje-container">
         <div className="triaje-card">
-          <p>No hay preguntas de triaje disponibles.</p>
+          <p>No hay preguntas de triaje disponibles para este equipo.</p>
           <button
+            type="button"
             className="btn-texto"
             onClick={() => navigate('/registrar-incidencia')}
           >
@@ -213,27 +240,30 @@ function Triaje() {
             ))}
           </div>
         </div>
+
         {errorEnvio && (
           <p role="alert" className="error-message">
             {errorEnvio}
           </p>
         )}
+
         <div className="triaje-acciones">
-          <button className="btn-texto" onClick={handleAtras}>
+          <button type="button" className="btn-texto" onClick={handleAtras}>
             ← Atrás
           </button>
 
           <button
-          className="btn-primary"
-          onClick={handleSiguiente}
-          disabled={opcionSeleccionada === undefined || enviando}
-        >
-          {enviando
-            ? 'Guardando...'
-            : preguntaActual === preguntas.length - 1
-              ? 'Finalizar'
-              : 'Siguiente →'}
-        </button>
+            type="button"
+            className="btn-primary"
+            onClick={handleSiguiente}
+            disabled={opcionSeleccionada === undefined || enviando}
+          >
+            {enviando
+              ? 'Guardando...'
+              : preguntaActual === preguntas.length - 1
+                ? 'Finalizar'
+                : 'Siguiente →'}
+          </button>
         </div>
       </div>
     </div>

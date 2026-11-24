@@ -1,135 +1,188 @@
+@import './fixit-theme.css';
+
 /* PÁGINA PRINCIPAL (HOME) */
 
 /* --- CONTENEDOR GENERAL --- */
 .home-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
 }
 
 /* SECCIÓN HERO (BANNER) */
 .hero-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #FFFFFF;
-  padding: 2.5rem 3rem;
-  border-radius: 12px;
-  border: 1px solid #E5E7EB;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--fx-primary-soft);
+    padding: 3rem;
+    border-radius: var(--fx-r-lg);
+    border: 1px solid var(--fx-primary-border);
+    box-shadow: none;
+}
+
+.hero-text {
+    max-width: 650px;
 }
 
 .hero-text h1 {
-  font-size: 1.8rem;
-  color: #111827;
-  margin-bottom: 0.5rem;
+    font-size: 2rem;
+    color: var(--fx-text);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 .hero-text p {
-  color: #6B7280;
-  font-size: 1rem;
+    color: var(--fx-text-2);
+    font-size: 1.05rem;
+    line-height: 1.5;
 }
 
 .hero-btn {
-  text-decoration: none;
-  padding: 1rem 1.5rem;
-  white-space: nowrap; 
+    text-decoration: none;
+    padding: 0.875rem 1.75rem;
+    white-space: nowrap;
+    border-radius: var(--fx-r-sm);
+    font-weight: 500;
+    box-shadow: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--fx-shadow-md);
 }
 
 /* TÍTULOS GENERALES DE SECCIÓN */
 h2 {
-  font-size: 1.25rem;
-  color: #111827;
-  margin-bottom: 1.5rem;
+    font-size: 1.35rem;
+    color: var(--fx-text);
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
-/* GRILLAS DINÁMICAS (CSS GRID) */
+/* GRILLAS ORDENADAS */
 
 .devices-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* Exactamente 5 columnas en línea para los dispositivos */
+    gap: 1.25rem;
 }
 
 .steps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Exactamente 3 columnas en línea para los pasos */
+    gap: 1.5rem;
 }
 
 /* TARJETAS DE DISPOSITIVOS */
 .device-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  border-radius: 12px;
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
+    background-color: var(--fx-surface);
+    border: 1px solid var(--fx-border);
+    border-radius: var(--fx-r-md);
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
 .device-card:hover {
-  border-color: #2563EB;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
-  transform: translateY(-2px); /* Mueve la tarjeta 2 píxeles hacia arriba */
+    border-color: var(--fx-primary);
+    background-color: var(--fx-bg-soft);
+    box-shadow: 0 10px 20px -5px rgba(36, 98, 233, 0.1);
+    transform: translateY(-4px);
 }
 
 .device-icon {
-  font-size: 2.5rem;
-  color: #6B7280;
+    font-size: 2.25rem;
 }
 
 .device-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #111827;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--fx-text);
 }
 
 /* TARJETAS DE PASOS ("CÓMO FUNCIONA") */
 .step-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+    background-color: var(--fx-surface);
+    border: 1px solid var(--fx-border);
+    border-radius: var(--fx-r-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column; /* Cambiado a columna para que respete bien el espacio en 3 columnas */
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.step-card:hover {
+    border-color: var(--fx-border-strong);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .step-number {
-  background-color: #2563EB;
-  color: #FFFFFF;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: 700;
-  flex-shrink: 0;
+    background-color: var(--fx-primary);
+    color: var(--fx-surface);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: 0.9rem;
 }
 
 .step-content {
-  flex-grow: 1;
+    flex-grow: 1;
 }
 
 .step-content h3 {
-  font-size: 1rem;
-  color: #111827;
-  margin-bottom: 0.25rem;
+    font-size: 1rem;
+    color: var(--fx-text);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
 }
 
 .step-content p {
-  font-size: 0.875rem;
-  color: #6B7280;
+    font-size: 0.875rem;
+    color: var(--fx-text-2);
+    line-height: 1.4;
 }
 
 .step-arrow {
-  color: #9CA3AF;
-  font-size: 1.25rem;
+    display: none; /* Ocultamos la flecha lateral para que no sature el diseño en grilla de 3 columnas */
+}
+
+/* RESPONSIVE DESIGN PARA PANTALLAS PEQUEÑAS / TABLETS */
+@media (max-width: 900px) {
+    .devices-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 2rem;
+    }
+
+    .hero-btn {
+        width: 100%;
+        text-align: center;
+    }
 }

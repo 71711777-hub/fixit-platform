@@ -1,3 +1,5 @@
+@import './fixit-theme.css';
+
 /* VISTAS DE AUTENTICACIÓN (LOGIN Y REGISTER) */
 
 /* --- CONTENEDOR GENERAL --- */
@@ -6,25 +8,25 @@
   justify-content: center;
   align-items: center;
   min-height: calc(100vh - 80px);
-  background-color: #F3F4F6;
-  font-family: 'Inter', sans-serif;
+  background-color: var(--fx-bg-soft);
+  font-family: var(--fx-font);
 }
 
 /* --- TARJETA BLANCA --- */
 .auth-card {
-  background-color: #FFFFFF;
+  background-color: var(--fx-surface);
   width: 100%;
   max-width: 450px;
   padding: 2rem;
-  border-radius: 12px;
+  border-radius: var(--fx-r-md);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  border: 1px solid #E5E7EB;
+  border: 1px solid var(--fx-border);
 }
 
 /* PESTAÑAS DE NAVEGACIÓN */
 .auth-tabs {
   display: flex;
-  border-bottom: 1px solid #E5E7EB;
+  border-bottom: 1px solid var(--fx-border);
   margin-bottom: 2rem;
 }
 
@@ -34,18 +36,18 @@
   border: none;
   padding-bottom: 1rem;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   text-decoration: none;
 }
 
 .tab-active {
-  color: #111827;
-  border-bottom: 2px solid #111827 !important;
+  color: var(--fx-primary);
+  border-bottom: 2px solid var(--fx-primary) !important;
 }
 
 .tab-inactive {
-  color: #6B7280;
+  color: var(--fx-text-2);
 }
 
 /* ESTILOS DEL FORMULARIO Y CAMPOS */
@@ -63,26 +65,26 @@
 
 .form-group label {
   font-size: 0.875rem;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 500;
+  color: var(--fx-text);
 }
 
 .form-group input, 
 .form-group select {
   padding: 0.75rem 1rem;
-  border: 1px solid #D1D5DB;
-  border-radius: 8px;
+  border: 1px solid var(--fx-border-strong);
+  border-radius: var(--fx-r-sm);
   font-size: 0.95rem;
-  color: #111827;
-  background-color: #FFFFFF;
+  color: var(--fx-text);
+  background-color: var(--fx-surface);
   transition: border-color 0.2s;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fx-font);
 }
 
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #2563EB; 
+  border-color: var(--fx-primary); 
 }
 
 .form-row {
@@ -97,49 +99,49 @@
 /* BOTONES */
 .btn-primary {
   margin-top: 0.5rem;
-  background-color: #2563EB;
-  color: #FFFFFF;
+  background-color: var(--fx-primary);
+  color: var(--fx-surface);
   padding: 0.875rem;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--fx-r-sm);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .btn-primary:hover {
-  background-color: #1D4ED8;
+  background-color: var(--fx-primary);
 }
 
 /* ALERTAS Y ESTADOS DE VALIDACIÓN */
 .error-message {
-  background-color: #FEE2E2;
-  color: #B91C1C;
+  background-color: var(--fx-danger-soft);
+  color: var(--fx-danger);
   padding: 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--fx-r-sm);
   font-size: 0.875rem;
   text-align: center;
   font-weight: 500;
 }
 
 .input-error {
-  border-color: #EF4444 !important;
+  border-color: var(--fx-danger) !important;
 }
 
 /* Texto de advertencia debajo del campo afectado */
 .error-text {
-  color: #EF4444;
+  color: var(--fx-danger);
   font-size: 0.75rem;
   font-weight: 500;
   margin-top: -0.25rem;
 }
 
 .success-message {
-  background-color: #D1FAE5;
-  color: #065F46;
+  background-color: var(--fx-success-soft);
+  color: var(--fx-success);
   padding: 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--fx-r-sm);
   font-size: 0.875rem;
   text-align: center;
   font-weight: 500;

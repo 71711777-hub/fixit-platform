@@ -5,25 +5,86 @@ import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Obtener preguntas activas con sus opciones
-router.get('/preguntas', authenticateToken, async (req, res) => {
-  try {
-    const [preguntas] = await pool.query(`
-      SELECT id, texto, nro_orden
+// Helper para obtener preguntas y opciones filtradas por tipo de equipo (con respaldo a GENERAL)
+async function obtenerPreguntasPorTipoEquipo(conexion, tipoEquipoCodigoSolicitado) {
+  const codigoNormalizado =
+    typeof tipoEquipoCodigoSolicitado === 'string' && tipoEquipoCodigoSolicitado.trim() !== ''
+      ? tipoEquipoCodigoSolicitado.trim().toUpperCase()
+      : 'GENERAL';
+
+  let [preguntas] = await conexion.query(
+    `
+      SELECT id, tipo_equipo_codigo, texto, nro_orden
       FROM preguntas_triaje
-      WHERE activa = 1
+      WHERE activa = 1 AND tipo_equipo_codigo = ?
+      ORDER BY nro_orden
+    `,
+    [codigoNormalizado]
+  );
+
+  if (preguntas.length === 0 && codigoNormalizado !== 'GENERAL') {
+    const [preguntasGenerales] = await conexion.query(`
+      SELECT id, tipo_equipo_codigo, texto, nro_orden
+      FROM preguntas_triaje
+      WHERE activa = 1 AND tipo_equipo_codigo = 'GENERAL'
       ORDER BY nro_orden
     `);
+    preguntas = preguntasGenerales;
+  }
 
-    const [opciones] = await pool.query(`
-      SELECT id, pregunta_id, texto, siguiente_pregunta_id,
-             categoria_id, peso
-      FROM opciones_triaje
-      ORDER BY peso
-    `);
+  const codigoEfectivo = preguntas[0]?.tipo_equipo_codigo || codigoNormalizado;
+
+  const [opciones] = await conexion.query(
+    `
+      SELECT o.id, o.pregunta_id, o.texto, o.siguiente_pregunta_id,
+             o.categoria_id, o.peso
+      FROM opciones_triaje o
+      INNER JOIN preguntas_triaje p ON p.id = o.pregunta_id
+      WHERE p.activa = 1 AND p.tipo_equipo_codigo = ?
+      ORDER BY o.peso
+    `,
+    [codigoEfectivo]
+  );
+
+  return { preguntas, opciones, tipoEquipoEfectivo: codigoEfectivo };
+}
+
+// Obtener preguntas activas con sus opciones según la incidencia o tipo de equipo
+router.get('/preguntas', authenticateToken, async (req, res, next) => {
+  try {
+    const incidenciaId = req.query.incidenciaId || req.query.incidencia_id;
+    let tipoEquipoCodigo = req.query.tipo_equipo_codigo || req.query.tipoEquipoCodigo;
+
+    if (incidenciaId) {
+      const [incidencias] = await pool.query(
+        `
+          SELECT i.id, te.codigo AS tipo_equipo_codigo
+          FROM incidencias i
+          INNER JOIN tipos_equipo te ON te.id = i.tipo_equipo_id
+          WHERE i.id = ? AND i.cliente_id = ?
+          LIMIT 1
+        `,
+        [incidenciaId, req.user.sub]
+      );
+
+      if (incidencias.length === 0) {
+        return res.status(404).json({
+          success: false,
+          message: 'No se encontró la incidencia asociada para este usuario.'
+        });
+      }
+
+      tipoEquipoCodigo = incidencias[0].tipo_equipo_codigo;
+    }
+
+    const { preguntas, opciones } = await obtenerPreguntasPorTipoEquipo(
+      pool,
+      tipoEquipoCodigo
+    );
 
     const preguntasConOpciones = preguntas.map((pregunta) => ({
       id: pregunta.id,
+      tipo_equipo_codigo: pregunta.tipo_equipo_codigo,
       titulo: pregunta.texto,
       opciones: opciones
         .filter((opcion) => opcion.pregunta_id === pregunta.id)
@@ -36,21 +97,17 @@ router.get('/preguntas', authenticateToken, async (req, res) => {
         }))
     }));
 
-    res.json({
+    return res.json({
       success: true,
       data: preguntasConOpciones
     });
   } catch (error) {
-    console.error('Error al obtener preguntas:', error);
-    res.status(500).json({
-      success: false,
-      message: 'No se pudieron cargar las preguntas del triaje'
-    });
+    next(error);
   }
 });
 
-// Guardar respuestas y generar resultado preliminar
-router.post('/respuestas', authenticateToken, async (req, res) => {
+// Guardar respuestas y generar resultado preliminar dinámico
+router.post('/respuestas', authenticateToken, async (req, res, next) => {
   const { incidencia_id, respuestas } = req.body;
 
   if (
@@ -60,20 +117,22 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
   ) {
     return res.status(400).json({
       success: false,
-      message: 'Debes indicar la incidencia y las respuestas del triaje'
+      message: 'Debes indicar la incidencia y las respuestas del triaje.'
     });
   }
 
-  const conexion = await pool.getConnection();
+  let conexion;
 
   try {
+    conexion = await pool.getConnection();
     await conexion.beginTransaction();
 
-    // Verificar que la incidencia pertenece al usuario autenticado
+    // 1. Verificar que la incidencia pertenece al usuario y obtener el tipo de equipo
     const [incidencias] = await conexion.query(
-      `SELECT id
-       FROM incidencias
-       WHERE id = ? AND cliente_id = ?
+      `SELECT i.id, te.codigo AS tipo_equipo_codigo
+       FROM incidencias i
+       INNER JOIN tipos_equipo te ON te.id = i.tipo_equipo_id
+       WHERE i.id = ? AND i.cliente_id = ?
        FOR UPDATE`,
       [incidencia_id, req.user.sub]
     );
@@ -82,23 +141,25 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
       await conexion.rollback();
       return res.status(404).json({
         success: false,
-        message: 'No se encontró la incidencia para este usuario'
+        message: 'No se encontró la incidencia para este usuario.'
       });
     }
 
-    // Comprobar preguntas activas y opciones válidas
-    const [preguntas] = await conexion.query(`
-      SELECT id
-      FROM preguntas_triaje
-      WHERE activa = 1
-    `);
+    const tipoEquipoCodigo = incidencias[0].tipo_equipo_codigo || 'OTRO';
 
-    const [opciones] = await conexion.query(`
-      SELECT o.id, o.pregunta_id, o.categoria_id
-      FROM opciones_triaje o
-      INNER JOIN preguntas_triaje p ON p.id = o.pregunta_id
-      WHERE p.activa = 1
-    `);
+    // 2. Obtener solo las preguntas activas y opciones correspondientes al tipo de equipo
+    const { preguntas, opciones } = await obtenerPreguntasPorTipoEquipo(
+      conexion,
+      tipoEquipoCodigo
+    );
+
+    if (preguntas.length === 0) {
+      await conexion.rollback();
+      return res.status(400).json({
+        success: false,
+        message: 'No hay preguntas de triaje configuradas para este tipo de equipo.'
+      });
+    }
 
     const mapaOpciones = new Map(
       opciones.map((opcion) => [opcion.id, opcion])
@@ -115,7 +176,7 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
         await conexion.rollback();
         return res.status(400).json({
           success: false,
-          message: 'Hay respuestas con un formato inválido'
+          message: 'Hay respuestas con un formato inválido.'
         });
       }
 
@@ -125,7 +186,7 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
         await conexion.rollback();
         return res.status(400).json({
           success: false,
-          message: 'Una de las opciones no corresponde a su pregunta'
+          message: 'Una de las opciones no corresponde a su pregunta.'
         });
       }
 
@@ -133,7 +194,7 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
         await conexion.rollback();
         return res.status(400).json({
           success: false,
-          message: 'No puedes responder dos veces la misma pregunta'
+          message: 'No puedes responder dos veces la misma pregunta.'
         });
       }
 
@@ -147,11 +208,11 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
       await conexion.rollback();
       return res.status(400).json({
         success: false,
-        message: 'Debes responder todas las preguntas activas'
+        message: 'Debes responder todas las preguntas del triaje para este equipo.'
       });
     }
 
-    // Contar categorías elegidas y calcular una categoría preliminar.
+    // Contar categorías elegidas y calcular la categoría preliminar
     const conteoCategorias = new Map();
 
     for (const opcion of mapaRespuestas.values()) {
@@ -170,7 +231,7 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
       await conexion.rollback();
       return res.status(400).json({
         success: false,
-        message: 'No se pudo determinar una categoría preliminar'
+        message: 'No se pudo determinar una categoría preliminar.'
       });
     }
 
@@ -185,34 +246,37 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
       await conexion.rollback();
       return res.status(400).json({
         success: false,
-        message: 'La categoría del diagnóstico no existe'
+        message: 'La categoría del diagnóstico no existe.'
       });
     }
 
-    // Regla inicial de estimación; deberá calibrarse con precios reales.
-    const precios = {
-      HARDWARE: [90, 150],
-      SOFTWARE: [60, 120],
-      REDES: [50, 100],
-      SIN_CLASIFICAR: [50, 150]
+    // --- CÁLCULO DINÁMICO DE PRECIOS ---
+    let sumaPesos = 0;
+    for (const opcion of mapaRespuestas.values()) {
+      sumaPesos += Number(opcion.peso) || 0;
+    }
+
+    const modificadoresEquipo = {
+      LAPTOP: 25,
+      PC_ESCRITORIO: 10,
+      SMARTPHONE: 20,
+      TABLET: 15,
+      OTRO: 15
     };
 
-    const [categoriaCodigo] = await conexion.query(
-      `SELECT codigo
-       FROM categorias_problema
-       WHERE id = ?`,
-      [categoriaId]
-    );
+    const tarifaBase = 40;
+    const costoPorPeso = 12;
+    const modEquipo = modificadoresEquipo[tipoEquipoCodigo] || 15;
 
-    const [precioMin, precioMax] =
-      precios[categoriaCodigo[0]?.codigo] || [50, 150];
+    const calculoBase = tarifaBase + modEquipo + (sumaPesos * costoPorPeso);
+    const precioMin = Math.round(calculoBase / 5) * 5;
+    const precioMax = precioMin + 50;
 
     const recomendacion =
       `El triaje preliminar apunta a la categoría ${categorias[0].nombre}. ` +
       'Un técnico deberá evaluar el equipo para confirmar la causa y el costo de reparación.';
 
-    // Guardar las respuestas seleccionadas.
-    // Si se vuelve a procesar la incidencia, se reemplazan sus respuestas.
+    // Guardar las respuestas seleccionadas
     await conexion.query(
       'DELETE FROM respuestas_triaje WHERE incidencia_id = ?',
       [incidencia_id]
@@ -227,7 +291,7 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
       );
     }
 
-    // La tabla permite un solo resultado por incidencia.
+    // Guardar o actualizar el resultado de triaje dinámico
     await conexion.query(
       `INSERT INTO resultados_triaje
         (id, incidencia_id, categoria_id, recomendacion,
@@ -247,7 +311,7 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
         recomendacion,
         precioMin,
         precioMax,
-        'reglas-iniciales-v1'
+        'reglas-dinamicas-v2'
       ]
     );
 
@@ -270,19 +334,20 @@ router.post('/respuestas', authenticateToken, async (req, res) => {
 
     return res.json({
       success: true,
-      message: 'Triaje guardado correctamente',
+      message: 'Triaje guardado correctamente.',
       data: resultados[0]
     });
   } catch (error) {
-    await conexion.rollback();
-    console.error('Error al guardar el triaje:', error);
-
-    return res.status(500).json({
-      success: false,
-      message: 'No se pudo guardar el triaje'
-    });
+    if (conexion) {
+      try {
+        await conexion.rollback();
+      } catch (rollbackError) {
+        console.error('Error al revertir transacción de triaje:', rollbackError);
+      }
+    }
+    next(error);
   } finally {
-    conexion.release();
+    if (conexion) conexion.release();
   }
 });
 

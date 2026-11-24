@@ -1,10 +1,21 @@
+@import './fixit-theme.css';
+
+
+/* =========================================
+   DASHBOARD DEL CLIENTE - FIXIT
+========================================= */
 
 .dashboard-cliente {
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
   padding: 44px 0 64px;
-  color: #011425;
+  color: var(--fx-text);
+  box-sizing: border-box;
 }
+
+/* =========================================
+   BIENVENIDA
+========================================= */
 
 .dashboard-bienvenida {
   display: flex;
@@ -12,71 +23,16 @@
   justify-content: space-between;
   gap: 24px;
   padding: 38px;
-  border-radius: 20px;
-  background: #2563eb;
-  color: #fff;
-}
-/* Pestañas del dashboard */
-.dashboard-tabs {
-  display: flex;
-  gap: 12px;
-  margin: 30px 0 20px;
-  border-bottom: 1px solid #e5ebf2;
+  border-radius: var(--fx-r-lg);
+  background: var(--fx-primary);
+  color: var(--fx-surface);
+  box-sizing: border-box;
 }
 
-.dashboard-tab {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 15px 20px;
-  border: none;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  color: #718096;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.dashboard-tab:hover {
-  color: #123c5a;
-}
-
-.dashboard-tab.activo {
-  color: #011425;
-  border-bottom-color: #123c5a;
-}
-
-.dashboard-tab span {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #edf2f7;
-  color: #475569;
-  font-size: 12px;
-}
-
-.dashboard-tab.activo span {
-  background: #dbeafe;
-  color: #1e40af;
-}
-
-@media (max-width: 640px) {
-  .dashboard-tabs {
-    gap: 4px;
-  }
-
-  .dashboard-tab {
-    flex: 1;
-    padding: 13px 8px;
-    font-size: 13px;
-  }
-}
 .dashboard-etiqueta {
-  color: #ffdc91;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 1.5px;
 }
 
@@ -88,9 +44,11 @@
 .dashboard-bienvenida p {
   max-width: 560px;
   margin: 0;
-  color: #d0dbe5;
+  color: rgba(255, 255, 255, 0.88);
   line-height: 1.7;
 }
+
+/* BOTONES PRINCIPALES */
 
 .dashboard-boton-principal,
 .dashboard-boton-secundario {
@@ -98,16 +56,16 @@
   align-items: center;
   justify-content: center;
   padding: 13px 18px;
-  border-radius: 10px;
-  font-weight: 700;
+  border-radius: var(--fx-r-md);
+  font-weight: 600;
   text-decoration: none;
-  transition: transform 0.2s, background 0.2s;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .dashboard-boton-principal {
   flex-shrink: 0;
-  background: #ffdc91;
-  color: #011425;
+  background: var(--fx-surface);
+  color: var(--fx-primary);
 }
 
 .dashboard-boton-principal:hover,
@@ -115,134 +73,149 @@
   transform: translateY(-2px);
 }
 
+.dashboard-boton-secundario {
+  border: 1px solid var(--fx-primary);
+  background: var(--fx-primary);
+  color: var(--fx-surface);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dashboard-boton-secundario:hover {
+  background: var(--fx-primary-hover);
+  border-color: var(--fx-primary-hover);
+}
+
+/* =========================================
+   ACCESOS RÁPIDOS
+========================================= */
+
 .dashboard-accesos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin: 32px 0 44px;
+  align-items: stretch;
 }
 
-.dashboard-card {
-
+/* Clase exclusiva para las tarjetas de accesos */
+.dashboard-acceso-card {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
+  min-height: 220px;
   padding: 26px;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  background: #fff;
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-lg);
+  background: var(--fx-surface);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.dashboard-card:hover {
+.dashboard-acceso-card:hover {
   transform: translateY(-3px);
-  border-color: #ffdc91;
-  box-shadow: 0 12px 30px rgb(1 20 37 / 7%);
+  border-color: var(--fx-primary);
+  box-shadow: 0 12px 30px rgb(16 24 40 / 7%);
 }
 
 .dashboard-icono {
   display: grid;
   width: 46px;
   height: 46px;
+  flex-shrink: 0;
   place-items: center;
-  border-radius: 12px;
-  background: #fff3d5;
-  color: #011425;
+  border-radius: var(--fx-r-md);
+  background: var(--fx-primary-soft);
+  color: var(--fx-primary);
   font-size: 1.8rem;
 }
 
-.dashboard-card h2 {
-  margin: 20px 0 10px;
+.dashboard-acceso-card h2 {
+  margin: 18px 0 10px;
   font-size: 1.12rem;
 }
 
-.dashboard-card p,
-.dashboard-seccion-header p {
-  color: #64748b;
+.dashboard-acceso-card p {
+  flex: 1;
+  margin: 0 0 20px;
+  color: var(--fx-text-2);
   font-size: 0.92rem;
   line-height: 1.65;
 }
 
-.dashboard-card p {
-  flex: 1;
-  margin: 0 0 20px;
-}
-
 .dashboard-enlace {
-  color: #075985;
+  color: var(--fx-primary-hover);
   font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.dashboard-incidencias {
-  padding-top: 8px;
-}
-
-.dashboard-seccion-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.dashboard-seccion-header h2 {
-  margin: 0 0 6px;
-  font-size: 1.5rem;
-}
-
-.dashboard-seccion-header p {
-  margin: 0;
-}
-
-.dashboard-proximamente {
-  padding: 8px 12px;
-  border-radius: 20px;
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 0.8rem;
-}
-
-.dashboard-vacio {
-  padding: 36px 20px;
-  border: 1px dashed #cbd5e1;
-  border-radius: 16px;
-  text-align: center;
-}
-
-.dashboard-vacio-icono {
-  color: #64748b;
-  font-size: 2.2rem;
-}
-
-.dashboard-vacio h3 {
-  margin: 12px 0;
-}
-
-.dashboard-vacio p {
-  max-width: 540px;
-  margin: 0 auto 22px;
-  color: #64748b;
-  line-height: 1.7;
-}
-
-.dashboard-boton-secundario {
-  background: #011425;
-  color: #fff;
+  font-weight: 600;
 }
 
 /* =========================================
-   HISTORIAL DE INCIDENCIAS - FIXIT
+   PESTAÑAS
+========================================= */
+
+.dashboard-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0 20px;
+  border-bottom: 1px solid var(--fx-border);
+}
+
+.dashboard-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 20px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--fx-text-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-tab:hover {
+  color: var(--fx-text);
+}
+
+.dashboard-tab.activo {
+  color: var(--fx-text);
+  border-bottom-color: var(--fx-primary);
+}
+
+.dashboard-tab span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--fx-bg-muted);
+  color: var(--fx-text-2);
+  font-size: 12px;
+}
+
+.dashboard-tab.activo span {
+  background: var(--fx-primary-soft);
+  color: var(--fx-primary);
+}
+
+/* =========================================
+   HISTORIAL DE INCIDENCIAS Y RESERVAS
 ========================================= */
 
 .dashboard-incidencias {
   margin-top: 36px;
   padding: 28px;
-  background: #ffffff;
-  border: 1px solid #e8edf3;
-  border-radius: 20px;
-  box-shadow: 0 8px 28px rgba(1, 20, 37, 0.04);
+  background: var(--fx-surface);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-lg);
+  box-shadow: 0 8px 28px rgba(16, 24, 40, 0.04);
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .dashboard-seccion-header {
@@ -255,15 +228,15 @@
 
 .dashboard-seccion-header h2 {
   margin: 0 0 7px;
-  color: #011425;
+  color: var(--fx-text);
   font-size: 23px;
-  font-weight: 750;
-  letter-spacing: -0.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .dashboard-seccion-header p {
   margin: 0;
-  color: #718096;
+  color: var(--fx-text-2);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -274,21 +247,24 @@
   justify-content: center;
   padding: 9px 13px;
   border-radius: 999px;
-  background: #edf4fa;
-  color: #234766;
+  background: var(--fx-bg-muted);
+  color: var(--fx-text);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-/* Estado vacío y carga */
+/* =========================================
+   ESTADO VACÍO Y CARGA
+========================================= */
 
 .dashboard-vacio {
   padding: 42px 20px;
   text-align: center;
-  background: #f8fafc;
-  border: 1px dashed #d8e1eb;
-  border-radius: 16px;
+  background: var(--fx-bg-soft);
+  border: 1px dashed var(--fx-primary-border);
+  border-radius: var(--fx-r-lg);
+  box-sizing: border-box;
 }
 
 .dashboard-vacio-icono {
@@ -298,27 +274,29 @@
   width: 58px;
   height: 58px;
   margin: 0 auto 16px;
-  border-radius: 18px;
-  background: #eaf2f9;
-  color: #123c5a;
+  border-radius: var(--fx-r-lg);
+  background: var(--fx-bg-muted);
+  color: var(--fx-text);
   font-size: 28px;
 }
 
 .dashboard-vacio h3 {
   margin: 0 0 9px;
-  color: #011425;
+  color: var(--fx-text);
   font-size: 18px;
 }
 
 .dashboard-vacio p {
   max-width: 440px;
   margin: 0 auto 20px;
-  color: #718096;
+  color: var(--fx-text-2);
   font-size: 14px;
   line-height: 1.7;
 }
 
-/* Lista de solicitudes */
+/* =========================================
+   LISTA DE INCIDENCIAS Y RESERVAS
+========================================= */
 
 .dashboard-lista-incidencias {
   display: flex;
@@ -332,18 +310,18 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px;
-  background: #ffffff;
-  border: 1px solid #e5ebf2;
-  border-radius: 16px;
-  transition:
-    border-color 0.2s ease,
+  background: var(--fx-surface);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-lg);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease,
     box-shadow 0.2s ease,
     transform 0.2s ease;
 }
 
 .dashboard-incidencia-item:hover {
-  border-color: #b9ccdf;
-  box-shadow: 0 8px 22px rgba(1, 20, 37, 0.06);
+  border-color: var(--fx-border-strong);
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.06);
   transform: translateY(-2px);
 }
 
@@ -354,15 +332,15 @@
 
 .dashboard-incidencia-info h3 {
   margin: 0 0 7px;
-  color: #011425;
+  color: var(--fx-text);
   font-size: 17px;
-  font-weight: 750;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .dashboard-incidencia-info p {
   margin: 0 0 8px;
-  color: #64748b;
+  color: var(--fx-text-2);
   font-size: 14px;
   line-height: 1.65;
   overflow-wrap: anywhere;
@@ -371,11 +349,13 @@
 .dashboard-incidencia-fecha {
   display: inline-block;
   margin-top: 7px;
-  color: #8491a3;
+  color: var(--fx-text-3);
   font-size: 12px;
 }
 
-/* Etiquetas de estado */
+/* =========================================
+   ETIQUETAS DE ESTADO
+========================================= */
 
 .dashboard-incidencia-estado {
   display: inline-flex;
@@ -384,10 +364,10 @@
   flex-shrink: 0;
   padding: 8px 12px;
   border-radius: 999px;
-  background: #edf2f7;
-  color: #475569;
+  background: var(--fx-bg-muted);
+  color: var(--fx-text-2);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.3;
   text-align: center;
 }
@@ -402,49 +382,28 @@
 }
 
 .dashboard-incidencia-estado.estado-reportada {
-  background: #fff3d6;
-  color: #956300;
+  background: var(--fx-warning-soft);
+  color: var(--fx-warning);
 }
 
 .dashboard-incidencia-estado.estado-proceso {
-  background: #e5efff;
-  color: #2459ad;
+  background: var(--fx-primary-soft);
+  color: var(--fx-primary);
 }
 
 .dashboard-incidencia-estado.estado-resuelta {
-  background: #dcfce7;
-  color: #167443;
+  background: var(--fx-success-soft);
+  color: var(--fx-success);
 }
 
 .dashboard-incidencia-estado.estado-cancelada {
-  background: #fee8e7;
-  color: #b42318;
+  background: var(--fx-danger-soft);
+  color: var(--fx-danger);
 }
 
-/* Botón secundario */
-
-.dashboard-boton-secundario {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 18px;
-  border: 1px solid #011425;
-  border-radius: 10px;
-  background: #011425;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.dashboard-boton-secundario:hover {
-  background: #123c5a;
-  transform: translateY(-1px);
-}
+/* =========================================
+   ACCIONES DE INCIDENCIAS Y RESERVAS
+========================================= */
 
 .dashboard-incidencia-acciones {
   display: flex;
@@ -457,7 +416,7 @@
 
 .dashboard-incidencia-acciones .dashboard-enlace {
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -465,30 +424,37 @@
   text-decoration: underline;
 }
 
-@media (max-width: 600px) {
-  .dashboard-incidencia-acciones {
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+  .dashboard-bienvenida {
     align-items: flex-start;
-    margin-top: 12px;
+    flex-direction: column;
+    padding: 28px;
+  }
+
+  .dashboard-accesos {
+    grid-template-columns: 1fr;
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 640px) {
+  .dashboard-tabs {
+    gap: 4px;
+  }
+
+  .dashboard-tab {
+    flex: 1;
+    padding: 13px 8px;
+    font-size: 13px;
+  }
+
   .dashboard-incidencias {
     margin-top: 24px;
     padding: 18px;
-    border-radius: 16px;
+    border-radius: var(--fx-r-lg);
   }
 
   .dashboard-seccion-header {
@@ -511,22 +477,13 @@
     align-self: flex-start;
   }
 
+  .dashboard-incidencia-acciones {
+    align-items: flex-start;
+    margin-top: 12px;
+  }
+
   .dashboard-vacio {
     padding: 30px 16px;
-  }
-}
-
-
-
-@media (max-width: 800px) {
-  .dashboard-bienvenida {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 28px;
-  }
-
-  .dashboard-accesos {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -539,9 +496,55 @@
   .dashboard-bienvenida {
     padding: 22px;
   }
+}
 
-  .dashboard-seccion-header {
-    align-items: flex-start;
-    flex-direction: column;
+
+/* =========================================
+   CORRECCIÓN DE ALTURA - ACCESOS RÁPIDOS
+========================================= */
+
+/* Contenedor de las tres tarjetas */
+.dashboard-accesos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* Compatible con ambos nombres de clase */
+.dashboard-accesos > .dashboard-card,
+.dashboard-accesos > .dashboard-acceso-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  height: auto !important;
+  min-height: 220px;
+  max-height: none;
+
+  padding: 26px;
+  box-sizing: border-box;
+
+  overflow: visible;
+}
+
+/* Descripción */
+.dashboard-accesos > .dashboard-card p,
+.dashboard-accesos > .dashboard-acceso-card p {
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+/* El panel de Mi cuenta conserva sus propios estilos */
+.dashboard-main .dashboard-card {
+  height: 800px;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 800px) {
+  .dashboard-accesos {
+    grid-template-columns: 1fr;
   }
 }
+

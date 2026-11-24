@@ -1,3 +1,5 @@
+@import './fixit-theme.css';
+
 .help-container {
   display: flex;
   justify-content: center;
@@ -19,12 +21,12 @@
 
 .help-header h2 {
   font-size: 2rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 0.5rem;
 }
 
 .help-header p {
-  color: #6B7280;
+  color: var(--fx-text-2);
   font-size: 1rem;
 }
 
@@ -36,9 +38,9 @@
 }
 
 .help-card {
-  background-color: #ffffff;
-  border: 1px solid #E5E7EB;
-  border-radius: 12px;
+  background-color: var(--fx-surface);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-md);
   padding: 1.75rem;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
@@ -58,13 +60,13 @@
 
 .help-card h3 {
   font-size: 1.2rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 0.5rem;
 }
 
 .help-card p {
   font-size: 0.9rem;
-  color: #6B7280;
+  color: var(--fx-text-2);
   line-height: 1.5;
   margin-bottom: 1.25rem;
   flex: 1;
@@ -72,14 +74,14 @@
 
 .card-link {
   font-size: 0.9rem;
-  font-weight: 600;
-  color: #2563EB;
+  font-weight: 500;
+  color: var(--fx-primary);
 }
 
 /* FAQ Accordion */
 .faq-section h3 {
   font-size: 1.35rem;
-  color: #111827;
+  color: var(--fx-text);
   margin-bottom: 1.25rem;
 }
 
@@ -90,16 +92,16 @@
 }
 
 .faq-item {
-  background-color: #ffffff;
-  border: 1px solid #E5E7EB;
-  border-radius: 8px;
+  background-color: var(--fx-surface);
+  border: 1px solid var(--fx-border);
+  border-radius: var(--fx-r-sm);
   padding: 1.25rem;
   cursor: pointer;
   transition: border-color 0.2s;
 }
 
 .faq-item:hover {
-  border-color: #D1D5DB;
+  border-color: var(--fx-border-strong);
 }
 
 .faq-question {
@@ -110,29 +112,29 @@
 
 .faq-question h4 {
   font-size: 1rem;
-  color: #1f2937;
+  color: var(--fx-text);
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .faq-icon {
   font-size: 1.25rem;
-  color: #2563EB;
-  font-weight: bold;
+  color: var(--fx-primary);
+  font-weight: 600;
 }
 
 .faq-answer {
   margin-top: 0.75rem;
   font-size: 0.92rem;
-  color: #4B5563;
+  color: var(--fx-text-2);
   line-height: 1.6;
 }
 
 /* Banner de soporte */
 .support-banner {
-  background-color: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  border-radius: 12px;
+  background-color: var(--fx-bg-soft);
+  border: 1px solid var(--fx-primary-border);
+  border-radius: var(--fx-r-md);
   padding: 1.75rem;
   display: flex;
   justify-content: space-between;
@@ -143,13 +145,13 @@
 
 .support-info h3 {
   font-size: 1.15rem;
-  color: #1E40AF;
+  color: var(--fx-primary);
   margin-bottom: 0.25rem;
 }
 
 .support-info p {
   font-size: 0.9rem;
-  color: #3B82F6;
+  color: var(--fx-primary);
   margin: 0;
 }
 
@@ -161,28 +163,28 @@
 
 .btn-support-secondary {
   text-decoration: none;
-  background-color: #ffffff;
-  color: #1E40AF;
-  border: 1px solid #BFDBFE;
+  background-color: var(--fx-surface);
+  color: var(--fx-primary);
+  border: 1px solid var(--fx-primary-border);
   padding: 0.75rem 1.25rem;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: var(--fx-r-sm);
+  font-weight: 500;
   font-size: 0.9rem;
 }
 
 .btn-support-primary {
-  background-color: #2563EB;
-  color: #ffffff;
+  background-color: var(--fx-primary);
+  color: var(--fx-surface);
   border: none;
   padding: 0.75rem 1.25rem;
-  border-radius: 8px;
-  font-weight: 600;
+  border-radius: var(--fx-r-sm);
+  font-weight: 500;
   font-size: 0.9rem;
   cursor: pointer;
 }
 
 .btn-support-primary:hover {
-  background-color: #1D4ED8;
+  background-color: var(--fx-primary);
 }
 
 @media (max-width: 640px) {
