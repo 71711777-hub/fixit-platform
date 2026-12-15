@@ -1,0 +1,27 @@
+.fx-servicio {
+  margin: 1rem 0;
+  padding: clamp(14px, 3vw, 24px);
+  background: #f5f9ff;
+  border: 1px solid #cddff6;
+  border-radius: 14px;
+  color: #183354;
+  overflow-wrap: anywhere;
+}
+.fx-servicio, .fx-servicio form { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+.fx-servicio h3, .fx-servicio p { margin: 0; }
+.fx-servicio p { white-space: pre-wrap; line-height: 1.55; color: #405671; }
+.fx-servicio label, .fx-servicio legend { font-weight: 600; }
+.fx-servicio textarea {
+  display: block; width: 100%; box-sizing: border-box; resize: vertical;
+  line-height: 1.45; font-family: inherit; font-size: 1rem; font-weight: 400;
+  margin-top: 6px; padding: 12px; background: white; color: #163351; border: 1px solid #a8bfd9; border-radius: 9px;
+}
+.fx-servicio fieldset { margin: 0; border: 0; padding: 0; min-width: 0; }
+.fx-servicio .fx-estrella { position: relative; display: inline-block; cursor: pointer; color: #546985; font-size: 34px; line-height: 44px; width: 44px; text-align: center; }
+.fx-estrella input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.fx-estrella:focus-within, .fx-servicio textarea:focus { outline: 2px solid #2563eb; border-radius: 6px; }
+.fx-nota, .fx-estrella:hover { color: #bc7100; }
+.fx-servicio .fx-enviar, .fx-servicio .fx-cancelar { justify-self: start; padding: 12px 18px; background: #1d4ed8; color: white; border: 0; border-radius: 9px; font-weight: 600; cursor: pointer; }
+.fx-servicio .fx-cancelar { background: transparent; color: #334155; }
+.fx-servicio button:disabled { opacity: .55; cursor: not-allowed; }
+.fx-servicio [role=alert] { color: #9f1239; }

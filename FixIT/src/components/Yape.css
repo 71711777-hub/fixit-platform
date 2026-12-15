@@ -1,0 +1,12 @@
+.fx-yape { margin:16px 0; padding:16px; background:#faf5ff; border:1px solid #e9d5ff; color:#501769; border-radius:16px; overflow-wrap:anywhere; }
+.fx-yape-info { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+.fx-yape-info div { flex:1 1 155px; }
+.fx-yape-info img { border-radius:12px; max-width:100%; height:auto; }
+.fx-yape b { display:block; font-size:1.55rem; margin:5px 0; }
+.fx-yape p, .fx-yape small { color:#574365; margin:0; line-height:1.45; }
+.fx-yape label { display:block; font-weight:600; }
+.fx-yape input { display:block; width:100%; min-width:0; margin:8px 0; }
+.fx-yape input::file-selector-button, .fx-yape button { color:white; background:#692181; border:0; border-radius:9px; padding:10px 14px; cursor:pointer; }
+.fx-yape button { margin:10px 0 0; display:block; }
+.fx-yape .fx-captura { display:block; max-height:240px; max-width:100%; margin:12px auto 0; border-radius:10px; }
+.fx-yape [role=alert] { color:#991b1b; }
